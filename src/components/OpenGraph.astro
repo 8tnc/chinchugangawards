@@ -1,0 +1,33 @@
+---
+import { url } from "@/lib/paths";
+
+interface Props {
+  title?: string
+}
+
+const { title } = Astro.props
+
+const webTitle = title ? `Chinchu Gang Awards - ${title}` : "Chinchu Gang Awards"
+const description = "Los Chinchu Gang Awards: la premiación de una leyenda de League of Legends nacida en 2026. Ganadores, ternas y los pilares de la banda."
+// Las redes sociales necesitan direcciones absolutas
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path)
+const image = absolute(url("og-bg.webp"))
+const pageUrl = absolute(Astro.url.pathname)
+---
+
+<title>{webTitle}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#7c3aed">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content={pageUrl}>
+<meta property="og:title" content={webTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={image}>
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={webTitle}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={image}>

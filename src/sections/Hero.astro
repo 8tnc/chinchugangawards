@@ -1,0 +1,34 @@
+---
+import UpArrow from "@/icons/UpArrow.astro";
+import { CrownModelCanvas } from "@/components/3D-Model/CrownModelCanvas";
+import { getTranslateLabels, getCurrentLangPath } from "../i18n/utils";
+
+const translateLabels = getTranslateLabels(Astro.currentLocale || "es");
+const currentLangPath = getCurrentLangPath(Astro.currentLocale || "es");
+---
+
+<main class="flex-1 flex justify-center items-center">
+  <section class="flex flex-col justify-center items-center text-center px-4 w-full md:w-auto md:min-w-[36rem]">
+    <CrownModelCanvas
+      client:load
+      className="h-48 md:h-80 xl:h-64 2xl:h-[550px] w-full animate-fade-in animate-duration-slow animate-delay-1000 cursor-grab active:cursor-grabbing"
+    />
+    <h1 class="font-Inter font-black text-2xl tracking-wide 2xl:text-5xl xl:text-4xl animate-slide-in-bottom animate-duration-slow">
+      CHINCHU GANG <span class="text-primary">AWARDS</span>
+    </h1>
+    <h2 class="font-Inter italic pt-1 pb-6 text-sm text-white/80 max-w-72 md:max-w-full animate-slide-in-bottom animate-duration-slow">
+      {translateLabels("hero.subtitle")}
+    </h2>
+    <a
+      href={`${currentLangPath}historia/`}
+      class="flex py-2 px-4 font-medium rounded bg-violet-600 gap-2 items-center transition-all duration-300 hover:contrast-125 hover:shadow-lg hover:shadow-violet-500 group animate-zoom-in"
+    >
+      <span>{translateLabels("hero.button")}</span>
+      <UpArrow
+        strokeWidth="2"
+        strokeFill=""
+        class:list={['w-3', 'transition-transform duration-300', 'group-hover:rotate-180' ]}
+      />
+    </a>
+  </section>
+</main>

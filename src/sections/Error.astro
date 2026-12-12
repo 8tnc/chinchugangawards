@@ -1,0 +1,22 @@
+---
+import LogoChinchu from '@/icons/LogoChinchu.astro';
+import { getTranslateLabels } from "../i18n/utils";
+import { url } from "@/lib/paths";
+
+const translateLabels = getTranslateLabels(Astro.currentLocale || "es");
+const home = url();
+---
+
+<section class="flex items-center justify-evenly flex-col-reverse xl:flex-row flex-1 gap-8">
+    <a href={home}><LogoChinchu class:list={'xl:w-[520px] md:w-[380px] w-72 h-auto'} alt="logo-chinchu-gang"/></a>
+    <div class="flex flex-col items-center gap-3">
+        <h2 class="xl:text-5xl text-4xl text-primary italic">ERROR 404</h2>
+        <h3 class="xl:text-4xl md:text-3xl text-2xl font-medium">{translateLabels("error.notfound")}</h3>
+        <p class="md:w-96 w-80 text-center text-xl xl:text-2xl xl:w-[400px]">
+            {translateLabels("error.description")} <span class="text-primary font-semibold">URL</span> {translateLabels("error.description2")}
+        </p>
+        <a href={home} class="text-gold font-medium italic text-2xl hover:scale-110 transition-transform duration-200 select-none">
+            {translateLabels("error.motto")}
+        </a>
+    </div>
+</section>

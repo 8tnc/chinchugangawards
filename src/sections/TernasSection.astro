@@ -1,0 +1,50 @@
+---
+import { ternas } from "@/data/ternas";
+import { getTranslateLabels, currentLang } from "../i18n/utils";
+import Crown from "@/icons/Crown.astro";
+import { url } from "@/lib/paths";
+
+const locale = Astro.currentLocale || "es";
+const translateLabels = getTranslateLabels(locale);
+const lang = currentLang(locale) as "es" | "en";
+const langPrefix = lang === "en" ? "en/" : "";
+const lastSpansTwo = ternas.length % 2 === 1;
+
+const cardClass = (index: number) =>
+  [
+    "bg-white/10 backdrop-blur-lg border rounded-lg p-4 shadow-sm hover:scale-105 transition-all duration-300",
+    "flex items-center justify-center gap-2 h-14 md:h-16 lg:h-14 2xl:h-16",
+    lastSpansTwo && index === ternas.length - 1 ? "col-span-2 sm:col-span-1" : "",
+  ].join(" ");
+---
+
+<section class="flex flex-col min-h-[calc(100vh-16rem)] justify-center items-center">
+  <div class="container mx-auto px-4 py-4">
+    <h2 class="text-3xl font-bold text-center text-primary uppercase mb-3 tracking-tight">
+      {translateLabels("ternas.title")}
+    </h2>
+    <p class="text-center text-sm font-Inter font-light text-white/70 mb-8">
+      {translateLabels("ternas.hint")}
+    </p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 2xl:gap-10">
+      {
+        ternas.map((terna, index) =>
+          terna.award ? (
+            <a
+              href={url(`${langPrefix}premiados/?category=${terna.award}`)}
+              class={`${cardClass(index)} border-gold/40 hover:border-gold hover:shadow-[0_0_18px_rgba(245,197,66,0.35)]`}
+            >
+              <Crown class:list={"w-4 h-4 shrink-0"} />
+              <p class="text-center text-sm font-medium tracking-tight uppercase text-gray-100">{terna[lang]}</p>
+            </a>
+          ) : (
+            <div class={`${cardClass(index)} border-white/10`}>
+              <p class="text-center text-sm font-medium tracking-tight uppercase text-gray-200">{terna[lang]}</p>
+            </div>
+          )
+        )
+      }
+    </div>
+  </div>
+</section>

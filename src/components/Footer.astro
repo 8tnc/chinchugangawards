@@ -1,0 +1,12 @@
+---
+import { getTranslateLabels } from "../i18n/utils";
+
+const translateLabels = getTranslateLabels(Astro.currentLocale || "es");
+---
+
+<footer class="flex flex-col items-center mb-16 md:mb-12 md:pt-5 gap-1">
+   <p class="font-Inter italic text-xs text-white/60">“Chinchu Gang por siempre…” — Matu</p>
+   <div class="flex items-center gap-1 font-Inter text-xs">
+      <h3>Chinchu Gang Awards | {translateLabels("footer.copyright")} © 2026</h3>
+   </div>
+</footer>

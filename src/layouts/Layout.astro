@@ -1,0 +1,68 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import OpenGraph from '@/components/OpenGraph.astro';
+import { url } from '@/lib/paths';
+
+import { ViewTransitions } from 'astro:transitions' 
+
+interface Props {
+	title?: string,
+	bgimage?: string;
+}
+
+const { title, bgimage } = Astro.props;
+---
+
+<!doctype html>
+<html lang={Astro.currentLocale || "es"}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/x-icon" href={url("favicon.ico")}>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+		<meta name="generator" content={Astro.generator} />
+		<ViewTransitions />
+		<OpenGraph title={title} />
+	</head>
+	<body>	
+		<div
+		style={`background-image: url('${url(bgimage)}'); background-attachment: fixed;`}
+		class="bg start-0" />
+		<div class="flex flex-col min-h-screen relative">
+			<Header />
+				<slot />
+			<Footer />
+		</div>
+	</body>
+</html>
+
+<style is:global>
+	.bg {
+		position: fixed;
+		width: 100vw;
+		height: 100vh;
+  		background-size: cover;
+  		background-position: center;
+		background-repeat: no-repeat;
+		opacity: 22%;
+	}
+
+	html,
+	body {
+		color: white;
+		background-color: #0c0814;
+		margin: 0;
+		padding: 0;
+		overflow-x: hidden;
+	}
+
+	/* Página fija solo en pantallas con altura suficiente; si no, se puede desplazar */
+	@media (min-width: 768px) and (min-height: 820px) {
+		html,body {
+			overflow: hidden;
+		}
+	}
+</style>
