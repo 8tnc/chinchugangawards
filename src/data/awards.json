@@ -185,5 +185,12 @@
     "enTitle": "Game of the year",
     "nominees": [],
     "winners": []
+  },
+  {
+    "id": "gif-del-ano",
+    "title": "Gif del año",
+    "enTitle": "",
+    "nominees": [],
+    "winners": []
   }
 ]
