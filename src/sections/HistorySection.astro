@@ -1,7 +1,7 @@
 ---
 import { historyParagraphs } from "@/data/history";
 import { members } from "@/data/members";
-import { ternas } from "@/data/ternas";
+import { awards } from "@/data/awards";
 import { getTranslateLabels, currentLang } from "../i18n/utils";
 
 const translateLabels = getTranslateLabels(Astro.currentLocale || "es");
@@ -34,7 +34,7 @@ const paragraphs = historyParagraphs[currentLang(Astro.currentLocale || "es") as
       </div>
       <div>
         <h3 class="font-semibold text-xs 2xl:text-xl">{translateLabels("history.categories")}</h3>
-        <span class="counter" data-target={ternas.length}>0</span>
+        <span class="counter" data-target={awards.length}>0</span>
       </div>
     </div>
   </div>

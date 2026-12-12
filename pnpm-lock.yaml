@@ -47,6 +47,13 @@ importers:
       typescript:
         specifier: ^5.7.2
         version: 5.7.2
+    devDependencies:
+      '@types/react':
+        specifier: 18.3.14
+        version: 18.3.14
+      '@types/react-dom':
+        specifier: 18.3.2
+        version: 18.3.2
 
 packages:
 

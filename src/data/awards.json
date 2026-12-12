@@ -1,0 +1,189 @@
+[
+  {
+    "id": "pilares",
+    "title": "Los Pilares de la Gang",
+    "enTitle": "Pillars of the Gang",
+    "nominees": [
+      "shaytan",
+      "tanbianca",
+      "matu",
+      "asyozu",
+      "xzi",
+      "joaco",
+      "mareux"
+    ],
+    "winners": [
+      "shaytan",
+      "tanbianca",
+      "matu"
+    ]
+  },
+  {
+    "id": "cerebro",
+    "title": "El cerebro de la banda",
+    "enTitle": "The brains of the gang",
+    "nominees": [
+      "shaytan",
+      "tanbianca",
+      "matu",
+      "asyozu",
+      "xzi",
+      "joaco",
+      "mareux"
+    ],
+    "winners": [
+      "shaytan"
+    ]
+  },
+  {
+    "id": "sosten",
+    "title": "El sostén del grupo",
+    "enTitle": "The backbone of the group",
+    "nominees": [
+      "shaytan",
+      "tanbianca",
+      "matu",
+      "asyozu",
+      "xzi",
+      "joaco",
+      "mareux"
+    ],
+    "winners": [
+      "tanbianca"
+    ]
+  },
+  {
+    "id": "alma",
+    "title": "El alma de la banda",
+    "enTitle": "The soul of the gang",
+    "nominees": [
+      "shaytan",
+      "tanbianca",
+      "matu",
+      "asyozu",
+      "xzi",
+      "joaco",
+      "mareux"
+    ],
+    "winners": [
+      "matu"
+    ]
+  },
+  {
+    "id": "viento",
+    "title": "El viento que nos unía",
+    "enTitle": "The wind that united us",
+    "nominees": [
+      "shaytan",
+      "tanbianca",
+      "matu",
+      "asyozu",
+      "xzi",
+      "joaco",
+      "mareux"
+    ],
+    "winners": [
+      "asyozu"
+    ]
+  },
+  {
+    "id": "alegria",
+    "title": "La alegría del grupo",
+    "enTitle": "The joy of the group",
+    "nominees": [
+      "shaytan",
+      "tanbianca",
+      "matu",
+      "asyozu",
+      "xzi",
+      "joaco",
+      "mareux"
+    ],
+    "winners": [
+      "xzi"
+    ]
+  },
+  {
+    "id": "chispa",
+    "title": "La chispa eterna",
+    "enTitle": "The eternal spark",
+    "nominees": [
+      "shaytan",
+      "tanbianca",
+      "matu",
+      "asyozu",
+      "xzi",
+      "joaco",
+      "mareux"
+    ],
+    "winners": [
+      "joaco"
+    ]
+  },
+  {
+    "id": "fuerza",
+    "title": "La fuerza que guiaba",
+    "enTitle": "The guiding force",
+    "nominees": [
+      "shaytan",
+      "tanbianca",
+      "matu",
+      "asyozu",
+      "xzi",
+      "joaco",
+      "mareux"
+    ],
+    "winners": [
+      "mareux"
+    ]
+  },
+  {
+    "id": "tilteo",
+    "title": "Tilteo del año",
+    "enTitle": "Tilt of the year",
+    "nominees": [],
+    "winners": []
+  },
+  {
+    "id": "clip",
+    "title": "Clip del año",
+    "enTitle": "Clip of the year",
+    "nominees": [],
+    "winners": []
+  },
+  {
+    "id": "fail",
+    "title": "Fail del año",
+    "enTitle": "Fail of the year",
+    "nominees": [],
+    "winners": []
+  },
+  {
+    "id": "dupla",
+    "title": "Dupla del año",
+    "enTitle": "Duo of the year",
+    "nominees": [],
+    "winners": []
+  },
+  {
+    "id": "pentakill",
+    "title": "Pentakill del año",
+    "enTitle": "Pentakill of the year",
+    "nominees": [],
+    "winners": []
+  },
+  {
+    "id": "meme",
+    "title": "Meme del año",
+    "enTitle": "Meme of the year",
+    "nominees": [],
+    "winners": []
+  },
+  {
+    "id": "partida",
+    "title": "Partida del año",
+    "enTitle": "Game of the year",
+    "nominees": [],
+    "winners": []
+  }
+]

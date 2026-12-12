@@ -1,62 +1,15 @@
-import type { MemberId } from "./members";
+import data from "./awards.json";
+import { members } from "./members";
+import type { Award } from "./types";
 
-interface Award {
-    id: string;
-    title: string;
-    enTitle: string;
-    winners: readonly MemberId[];
-}
+export type { Award } from "./types";
 
-// Premios con ganador. Todos los miembros quedan nominados; los ganadores se destacan.
-export const awards = [
-    {
-        id: "pilares",
-        title: "Los Pilares de la Gang",
-        enTitle: "Pillars of the Gang",
-        winners: ["shaytan", "tanbianca", "matu"],
-    },
-    {
-        id: "cerebro",
-        title: "El cerebro de la banda",
-        enTitle: "The brains of the gang",
-        winners: ["shaytan"],
-    },
-    {
-        id: "sosten",
-        title: "El sostén del grupo",
-        enTitle: "The backbone of the group",
-        winners: ["tanbianca"],
-    },
-    {
-        id: "alma",
-        title: "El alma de la banda",
-        enTitle: "The soul of the gang",
-        winners: ["matu"],
-    },
-    {
-        id: "viento",
-        title: "El viento que nos unía",
-        enTitle: "The wind that united us",
-        winners: ["asyozu"],
-    },
-    {
-        id: "alegria",
-        title: "La alegría del grupo",
-        enTitle: "The joy of the group",
-        winners: ["xzi"],
-    },
-    {
-        id: "chispa",
-        title: "La chispa eterna",
-        enTitle: "The eternal spark",
-        winners: ["joaco"],
-    },
-    {
-        id: "fuerza",
-        title: "La fuerza que guiaba",
-        enTitle: "The guiding force",
-        winners: ["mareux"],
-    },
-] as const satisfies readonly Award[];
+const known = new Set(members.map((member) => member.id));
 
-export type AwardId = (typeof awards)[number]["id"];
+// Se edita desde el panel de admin (/admin) o a mano en awards.json.
+// Por seguridad se ignoran personas que ya no existen y todo ganador cuenta como nominado.
+export const awards: Award[] = (data as Award[]).map((award) => {
+    const winners = award.winners.filter((id) => known.has(id));
+    const nominees = [...new Set([...award.nominees, ...winners])].filter((id) => known.has(id));
+    return { ...award, enTitle: award.enTitle || award.title, nominees, winners };
+});

@@ -1,0 +1,39 @@
+---
+import AdminApp from "@/admin/AdminApp";
+import LogoChinchu from "@/icons/LogoChinchu.astro";
+import { url } from "@/lib/paths";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/x-icon" href={url("favicon.ico")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Panel de admin · Chinchu Gang Awards</title>
+  </head>
+  <body class="bg-[#0c0814] text-white font-Inter min-h-screen">
+    <header class="border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center gap-4">
+        <a href={url()} aria-label="Volver a la web">
+          <LogoChinchu class:list={"w-16 h-auto"} alt="logo-chinchu-gang" />
+        </a>
+        <div>
+          <h1 class="text-xl font-black tracking-wide">Panel de admin</h1>
+          <p class="text-xs text-white/60">Categorías, nominados, ganadores y personas</p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <AdminApp client:only="react" base={url()} />
+      <noscript><p class="text-center p-10">El panel necesita JavaScript.</p></noscript>
+    </main>
+  </body>
+</html>

@@ -12,6 +12,7 @@ import SearchIcon from "@/icons/SearchIcon.astro";
 const currentLang = Astro.currentLocale || "es";
 const translateLabels = getTranslateLabels(currentLang);
 const langPrefix = currentLang === "en" ? "en/" : "";
+const firstAward = awards[0];
 ---
 
 <section
@@ -19,12 +20,13 @@ const langPrefix = currentLang === "en" ? "en/" : "";
   class="flex flex-1 flex-col items-center justify-center my-20 md:my-0 px-4"
   data-winner-label={translateLabels("awards.winner")}
   data-nominee-label={translateLabels("awards.nominee")}
+  data-empty-label={translateLabels("awards.empty")}
 >
 
   <!-- SECTION -->
   <div class="flex gap-3 items-start mb-16">
     <h2 id="category-title" class="font-bold text-center font-Inter text-2xl md:text-3xl uppercase">
-      {currentLang === "en" ? awards[0].enTitle : awards[0].title}
+      {firstAward && (currentLang === "en" ? firstAward.enTitle : firstAward.title)}
     </h2>
     <button id="search-icon" type="button" aria-label={translateLabels("awards.modalSubtitle")}>
       <SearchIcon
@@ -33,14 +35,14 @@ const langPrefix = currentLang === "en" ? "en/" : "";
       />
     </button>
   </div>
-  <ol class="flex flex-col md:flex-row items-center justify-center relative content-center">
+  <ol class="flex flex-col md:flex-row items-center justify-center relative content-center max-w-6xl">
     <div class="line bg-primary hidden md:block"></div>
   </ol>
   <p id="award-quote" class="font-Inter italic font-light text-primary text-lg text-center mt-12 min-h-7"></p>
 
   <!-- MODAL -->
   <div id="modal-overlay" class="modal-hidden fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
-    <div class="modal-content bg-[#140b22] border border-primary/30 p-8 rounded-lg text-center w-full max-w-lg">
+    <div class="modal-content bg-[#140b22] border border-primary/30 p-8 rounded-lg text-center w-full max-w-lg max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-8 mb-4">
         <div class="flex items-center justify-center gap-5">
           <LogoChinchu class:list={'w-16 h-auto'} alt="logo-chinchu-gang" />
@@ -95,16 +97,36 @@ const langPrefix = currentLang === "en" ? "en/" : "";
   }
 </style>
 
+<style is:global>
+  /* Muchos nominados: en escritorio pasan a varias filas, sin la línea de tiempo */
+  @media (min-width: 768px) {
+    #awards-section ol.many {
+      flex-wrap: wrap;
+      row-gap: 2.5rem;
+    }
+  }
+  #awards-section ol.many .line,
+  #awards-section ol.many .dot {
+    display: none !important;
+  }
+</style>
+
 <script>
   import { awards } from "@/data/awards";
-  import { members, type MemberId } from "@/data/members";
+  import { avatarOf, members } from "@/data/members";
   import { langFromPath, url } from "@/lib/paths";
+
+  const MANY_NOMINEES = 8;
 
   const CROWN_SVG = `
     <svg viewBox="0 0 24 24" aria-hidden="true" class="w-7 h-7 absolute -top-5 left-1/2 -translate-x-1/2 drop-shadow-[0_0_6px_rgba(245,197,66,0.8)]">
       <path d="M3 8.5l4.6 3.8L12 4l4.4 8.3L21 8.5 19.2 18H4.8L3 8.5z" fill="#f5c542" stroke="#9a6a12" stroke-width="1" stroke-linejoin="round"/>
       <rect x="4.8" y="18" width="14.4" height="2.4" rx="0.6" fill="#e0a92e"/>
     </svg>`;
+
+  // Los datos se editan desde el panel: escapar siempre antes de usar innerHTML
+  const escapeHtml = (text: string) =>
+    text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char);
 
   const getQueryParam = (param: string): string | null => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -117,7 +139,7 @@ const langPrefix = currentLang === "en" ? "en/" : "";
 
     const lang = langFromPath(window.location.pathname);
     const award = awards.find((item) => item.id === getQueryParam("category")) ?? awards[0];
-    const winners: readonly MemberId[] = award.winners;
+    if (!award) return;
 
     const titleElement = document.getElementById("category-title");
     if (titleElement) {
@@ -132,8 +154,18 @@ const langPrefix = currentLang === "en" ? "en/" : "";
 
     container.querySelectorAll("li").forEach((item) => item.remove());
 
-    members.forEach((member) => {
-      const isWinner = winners.includes(member.id);
+    const nominees = members.filter((member) => award.nominees.includes(member.id));
+    container.classList.toggle("many", nominees.length > MANY_NOMINEES);
+
+    if (nominees.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "font-Inter font-light italic text-white/70 text-xl";
+      empty.textContent = section.dataset.emptyLabel ?? "";
+      container.appendChild(empty);
+    }
+
+    nominees.forEach((member) => {
+      const isWinner = award.winners.includes(member.id);
       const listItem = document.createElement("li");
       // En móvil: ancho fijo para alinear la lista y ganadores primero
       listItem.className = `flex flex-row md:flex-col items-center relative w-60 md:w-auto ${isWinner ? "order-first md:order-none" : ""}`;
@@ -142,8 +174,8 @@ const langPrefix = currentLang === "en" ? "en/" : "";
         <div class="relative mb-4 mr-5 md:mr-0">
           ${isWinner ? CROWN_SVG : ""}
           <img
-            src="${url(member.image)}"
-            alt="${member.nickname}"
+            src="${escapeHtml(url(avatarOf(member)))}"
+            alt="${escapeHtml(member.nickname)}"
             class="rounded-full w-20 h-20 aspect-square object-cover hover:scale-110 transition-all duration-300 ${
               isWinner
                 ? "ring-4 ring-gold shadow-[0_0_25px_rgba(245,197,66,0.55)]"
@@ -156,8 +188,8 @@ const langPrefix = currentLang === "en" ? "en/" : "";
           <h3 class="font-bold font-Inter text-sm tracking-widest ${isWinner ? "text-gold" : "text-white/50"}">
             ${isWinner ? winnerLabel : nomineeLabel}
           </h3>
-          <h4 class="font-normal text-2xl font-Inter ${isWinner ? "text-primary" : "text-white/80"}">${member.nickname}</h4>
-          <h5 class="font-extralight font-Inter">${member.champion}</h5>
+          <h4 class="font-normal text-2xl font-Inter ${isWinner ? "text-primary" : "text-white/80"}">${escapeHtml(member.nickname)}</h4>
+          <h5 class="font-extralight font-Inter">${escapeHtml(member.champion)}</h5>
         </div>
       `;
 
@@ -166,10 +198,12 @@ const langPrefix = currentLang === "en" ? "en/" : "";
 
     const quote = document.getElementById("award-quote");
     if (quote) {
-      const winnerMembers = members.filter((member) => winners.includes(member.id));
+      const winnerMembers = nominees.filter((member) => award.winners.includes(member.id));
       quote.textContent =
         winnerMembers.length === 1
-          ? `“${winnerMembers[0].description[lang]}”`
+          ? winnerMembers[0].description[lang]
+            ? `“${winnerMembers[0].description[lang]}”`
+            : ""
           : winnerMembers.map((member) => member.nickname).join(" · ");
     }
 
@@ -177,16 +211,14 @@ const langPrefix = currentLang === "en" ? "en/" : "";
   };
 
   const adjustLinePosition = () => {
+    const container = document.querySelector("#awards-section ol");
     const items = document.querySelectorAll("#awards-section ol > li");
     const line = document.querySelector("#awards-section .line") as HTMLElement | null;
 
-    if (!line || items.length < 2) {
+    if (!container || !line || items.length < 2 || container.classList.contains("many")) {
       if (line) line.style.display = "none";
       return;
     }
-
-    const container = document.querySelector("#awards-section ol");
-    if (!container) return;
 
     const containerRect = container.getBoundingClientRect();
 

@@ -1,5 +1,5 @@
 ---
-import { members } from "@/data/members";
+import { avatarOf, members } from "@/data/members";
 import { getTranslateLabels, currentLang } from "@/i18n/utils";
 import Crown from "@/icons/Crown.astro";
 import { url } from "@/lib/paths";
@@ -21,7 +21,7 @@ const pillars = members.filter((member) => member.pillar);
           <div class="relative">
             <Crown class:list={"w-10 h-10 absolute -top-7 left-1/2 -translate-x-1/2 z-10 drop-shadow-[0_0_8px_rgba(245,197,66,0.8)]"} />
             <img
-              src={url(pillar.image)}
+              src={url(avatarOf(pillar))}
               alt={pillar.nickname}
               class="w-40 h-40 md:w-48 md:h-48 rounded-full object-cover ring-4 ring-gold/80 shadow-[0_0_45px_rgba(168,85,247,0.5)] transition-transform duration-300 group-hover:scale-105"
             />

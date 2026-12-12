@@ -24,9 +24,10 @@ export const labels = {
         "awards.close": "Cerrar",
         "awards.winner": "GANADOR",
         "awards.nominee": "NOMINADO",
+        "awards.empty": "Nominados por anunciar",
         // TERNAS
         "ternas.title": "Ternas 2026",
-        "ternas.hint": "Las ternas con corona ya tienen ganador: tocalas para verlo.",
+        "ternas.hint": "Las ternas con corona ya tienen ganador. Tocá cualquiera para ver sus nominados.",
         // PILLARS
         "pillars.title": "LOS PILARES DE LA CHINCHU GANG",
         "pillars.subtitle": "Los tres que sostuvieron la leyenda.",
@@ -58,9 +59,10 @@ export const labels = {
         "awards.close": "Close",
         "awards.winner": "WINNER",
         "awards.nominee": "NOMINEE",
+        "awards.empty": "Nominees to be announced",
         // TERNAS
         "ternas.title": "2026 Categories",
-        "ternas.hint": "Categories with a crown already have a winner: tap them to see it.",
+        "ternas.hint": "Categories with a crown already have a winner. Tap any of them to see the nominees.",
         // PILLARS
         "pillars.title": "THE PILLARS OF THE CHINCHU GANG",
         "pillars.subtitle": "The three who held the legend together.",
